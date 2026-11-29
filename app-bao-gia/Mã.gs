@@ -13,7 +13,10 @@ const URL_CHINH = "https://script.google.com/macros/s/AKfycbwJX0pLLl98KodPlkcP9A
 // Link thử: mở kèm &thu=1 thì mọi nút / link trong trang ở lại bản thử (Google không cho biết trang đang chạy từ link nào)
 const URL_THU = "https://script.google.com/macros/s/AKfycbyAcBWv6RwMTQkZRUxrdrQEBaEXxkPWY1ZKp0IamrHfMxtbzugp8fkHGaryuxL-I-6l/exec";
 var DANG_THU_ = false;
-function urlCC_() { return DANG_THU_ ? URL_THU : URL_CHINH; }
+// Link ngắn trên GitHub Pages: viegreen.github.io/a/?<tham số> mở đúng trang này trong khung (giữ link ngắn). Link thử vẫn dùng link Apps Script.
+const URL_NGAN = "https://viegreen.github.io/a/";
+function urlCC_() { return DANG_THU_ ? URL_THU : URL_NGAN; }
+function goc_() { return DANG_THU_ ? urlKho_() + "?" : URL_NGAN + "?"; }
 function urlKho_() { if (DANG_THU_) return URL_THU; const u = ScriptApp.getService().getUrl(); return /\/exec$/.test(u) ? u : URL_CHINH; }
 const HEAD_BG = ["Số báo giá", "Ngày", "Khách", "Địa điểm", "Giá báo (chưa giảm)", "Giảm %", "Giá sau giảm",
   "VAT %", "Tổng thanh toán", "Giá vốn", "Lãi", "Người báo giá", "Cập nhật lúc", "Dữ liệu (để mở lại, đừng sửa)", "Trạng thái",
@@ -206,7 +209,8 @@ function trangKhach_(p) {
   t.gioMin = GIO_LAM_MIN;
   t.gioMax = GIO_LAM_MAX;
   t.dk = DIEU_KHOAN;
-  return t.evaluate().setTitle("Báo giá " + p.xem).addMetaTag("viewport", "width=device-width, initial-scale=1");
+  return t.evaluate().setTitle("Báo giá " + p.xem).addMetaTag("viewport", "width=device-width, initial-scale=1")
+    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
 
 // Khách bấm "Đồng ý báo giá" trên trang xem (gọi qua google.script.run). f = {ten, sdt, ngay, gio, dc, gc}
@@ -571,7 +575,7 @@ function xuLy_(p) {
       const f = thuMuc_("VIEGREEN - Báo giá gửi khách").createFile(p.so + ".html", String(p.html || ""), MimeType.HTML);
       sh.getRange(i, 24).setValue(f.getId());
       try { ycGanBaoGia_(p.so); } catch (x) { Logger.log("Gắn báo giá cho khách web: " + x); }   // khách đã gửi yêu cầu trên web: hiện ở trang theo dõi + tự gửi email
-      return out_({ ok: true, url: urlKho_() + "?xem=" + encodeURIComponent(p.so) + "&k=" + kyTen_(p.so) });
+      return out_({ ok: true, url: goc_() + "xem=" + encodeURIComponent(p.so) + "&k=" + kyTen_(p.so) });
     }
 
     if (p.lenh === "dsHang") {
@@ -933,6 +937,7 @@ function trangWc_(p) {
   const t = HtmlService.createTemplate(WC_HTML_);
   t.dataJs = JSON.stringify({ ma: k.ma, truong: k.truong, khu: k.khu, nv: wcCfg_().nv, muc: WC_MUC }).replace(/</g, "\\u003c");
   return t.evaluate().setTitle("Phiếu vệ sinh - " + k.khu).addMetaTag("viewport", "width=device-width, initial-scale=1")
+    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL)
     .addMetaTag("mobile-web-app-capable", "yes").addMetaTag("apple-mobile-web-app-capable", "yes");
 }
 
@@ -971,7 +976,7 @@ function wcGui(ma, f) {
 }
 
 function wcLenh_(p) {
-  if (p.lenh === "wcDoc") return { ok: true, khu: wcKhu_().map(function (k) { return { ma: k.ma, truong: k.truong, khu: k.khu }; }), cfg: wcCfg_(), url: URL_CHINH, muc: WC_MUC.length };
+  if (p.lenh === "wcDoc") return { ok: true, khu: wcKhu_().map(function (k) { return { ma: k.ma, truong: k.truong, khu: k.khu }; }), cfg: wcCfg_(), url: URL_NGAN, muc: WC_MUC.length };
   if (p.lenh === "wcThemKhu") {
     const truong = String(p.truong || "").trim().slice(0, 100), khu = String(p.khu || "").trim().slice(0, 100);
     if (!truong || !khu) return { ok: false, loi: "Thiếu tên trường hoặc tên khu" };
@@ -1151,7 +1156,7 @@ function qlDuLieu(k, moi) {
       lich: lich ? { ngay: String(lich.ngay || ""), gio: String(lich.gio || ""), to: String(lich.tTruong || ""), sdtTo: String(lich.tSdt || ""), doi: String(lich.doi || ""), nguoi: Array.isArray(lich.nguoi) ? lich.nguoi.map(String) : [] } : null,
       anhT: anh.some(function (y) { return y.loai === "truoc"; }), anhS: anh.some(function (y) { return y.loai === "sau"; }),
       sdt: String(f.sdtkh || ""), lh: String(f.lh || ""), dk: f.kieu === "dk", nguon: String(r[25] || ""), lyDo: String(r[26] || ""),
-      ttc: json_(r[20]), vat: +st.vat || 0, hm: String(((st.lines || [])[0] || {}).ten || ""), lks: ttMa_(r[14]) === "xong" ? linkKhaoSat_(String(r[0])) : "", lkx: r[23] ? urlKho_() + "?xem=" + encodeURIComponent(String(r[0])) + "&k=" + kyTen_(String(r[0])) : "",
+      ttc: json_(r[20]), vat: +st.vat || 0, hm: String(((st.lines || [])[0] || {}).ten || ""), lks: ttMa_(r[14]) === "xong" ? linkKhaoSat_(String(r[0])) : "", lkx: r[23] ? goc_() + "xem=" + encodeURIComponent(String(r[0])) + "&k=" + kyTen_(String(r[0])) : "",
       mg: ttMa_(r[14]) === "xong" && !/^HD/.test(String(r[0])) ? maGiamCua_(String(r[0])) : "", hd: String(st.hd || ""), mgTu: String(f.mg || "").trim().toUpperCase() };
   });
   });
@@ -1200,13 +1205,13 @@ function qlDuLieu(k, moi) {
   return Object.keys(wc).map(function (t) { return wc[t]; });
   });
   const nvX = dlpPhan_(B, "nv", function () { return qlNvXem_(bg); }, dlpSheet_(B, "bg"));
-  nvX.link = URL_CHINH + "?nv=" + nvKhoa_(); nvX.gio = nvGio_();
+  nvX.link = goc_() + "nv=" + nvKhoa_(); nvX.gio = nvGio_();
   const banX = dlpPhan_(B, "ban", banXem_);
-  banX.linkGH = URL_CHINH + "?gh=" + ghKhoa_(); banX.homNay = Utilities.formatDate(now, tz, "yyyy-MM-dd");
+  banX.linkGH = goc_() + "gh=" + ghKhoa_(); banX.homNay = Utilities.formatDate(now, tz, "yyyy-MM-dd");
   const outDL = { bg: bg, goiSau: Math.max(1, +cfg.goiSau || 3), han: cfg.hanTT === undefined || cfg.hanTT === null ? 15 : +cfg.hanTT,
     hang: hang, xuat: KHO.xuat, khach: khach, tienVe: tienVe,
     wc: wcDs, wcThieu: wcThieuHomQua_(now), baiCho: banTinBaiCho_(),
-    congNgay: +cfg.cong || 0, danhGia: dlpPhan_(B, "danhGia", dgDs_), caiDat: qlCaiDatXem_(cfg), may: dlpPhan_(B, "may", mmDs_), td: dlpPhan_(B, "td", tdXem_), nv: nvX, ban: banX, yc: dlpPhan_(B, "yc", ycDs_), cdich: dlpPhan_(B, "cdich", cdDs_), khongTin: dlpPhan_(B, "khongTin", ktDs_), linkYC: URL_CHINH + "?yc", mgDung: dlpPhan_(B, "mgDung", mgDs_), phieu: dlpPhan_(B, "phieu", pgDs_), ct: dlpPhan_(B, "ct", function () { return ctDs_().map(function (x) { return { ma: x.ma, ten: x.ten, sdt: x.sdt, vt: x.vt, tt: x.tt, gc: x.gc, coPin: !!x.pin }; }); }), nk: dlpPhan_(B, "nk", function () { return nkDs_(""); }), toi: qlTim_(k), tk: qlTK_().map(function (u) { return { ten: u.ten, hien: u.hien, vt: u.vt }; }), hd: dlpPhan_(B, "hd", hdDs_), mau: dlpPhan_(B, "mau", mauDs_), quy: dlpPhan_(B, "quy", quyDs_), bcTu: bcTuDong_(), dlp: B.dung + "/" + (B.dung + B.tinh), linkGT: URL_CHINH + "?yc&nguon=gioithieu&mg=",
+    congNgay: +cfg.cong || 0, danhGia: dlpPhan_(B, "danhGia", dgDs_), caiDat: qlCaiDatXem_(cfg), may: dlpPhan_(B, "may", mmDs_), td: dlpPhan_(B, "td", tdXem_), nv: nvX, ban: banX, yc: dlpPhan_(B, "yc", ycDs_), cdich: dlpPhan_(B, "cdich", cdDs_), khongTin: dlpPhan_(B, "khongTin", ktDs_), linkYC: goc_() + "yc", mgDung: dlpPhan_(B, "mgDung", mgDs_), phieu: dlpPhan_(B, "phieu", pgDs_), ct: dlpPhan_(B, "ct", function () { return ctDs_().map(function (x) { return { ma: x.ma, ten: x.ten, sdt: x.sdt, vt: x.vt, tt: x.tt, gc: x.gc, coPin: !!x.pin }; }); }), nk: dlpPhan_(B, "nk", function () { return nkDs_(""); }), toi: qlTim_(k), tk: qlTK_().map(function (u) { return { ten: u.ten, hien: u.hien, vt: u.vt }; }), hd: dlpPhan_(B, "hd", hdDs_), mau: dlpPhan_(B, "mau", mauDs_), quy: dlpPhan_(B, "quy", quyDs_), bcTu: bcTuDong_(), dlp: B.dung + "/" + (B.dung + B.tinh), linkGT: goc_() + "yc&nguon=gioithieu&mg=",
     homNay: Utilities.formatDate(now, tz, "yyyy-MM-dd"), luc: Utilities.formatDate(now, tz, "HH:mm dd/MM/yyyy") };
   dlpLuu_(B);
   qlLuuNhanh_(outDL);
@@ -1377,7 +1382,7 @@ function tatTuDong_() {
 // ===== KHẢO SÁT HÀI LÒNG SAU CÔNG TRÌNH (link ?ks=<số>&k=<chữ ký>) =====
 const HEAD_DG = ["Thời gian", "Số báo giá", "Khách", "Số sao", "Nhận xét"];
 const LINK_FB_DANH_GIA = "https://www.facebook.com/viegreenbn/reviews";
-function linkKhaoSat_(so) { return URL_CHINH + "?ks=" + encodeURIComponent(so) + "&k=" + kyTen_(so); }
+function linkKhaoSat_(so) { return goc_() + "ks=" + encodeURIComponent(so) + "&k=" + kyTen_(so); }
 function dgDs_() {
   const tz = Session.getScriptTimeZone(), sh = sheet_("DanhGia", HEAD_DG), n = sh.getLastRow();
   return (n < 2 ? [] : sh.getRange(2, 1, n - 1, 5).getValues()).filter(function (r) { return r[1]; }).reverse().slice(0, 300).map(function (r) {
@@ -1822,7 +1827,7 @@ function qlNvXem_(bg) {
   vt.forEach(function (v) { cuoi[v.ma] = v; });
   return { ds: nvDs_().map(function (x) { const o = Object.assign({}, x); o.coPin = !!x.pin; delete o.pin; return o; }),
     phieu: pnvDoc_(Utilities.formatDate(new Date(now.getTime() - 100 * 864e5), tz, "yyyy-MM-dd")),
-    vtCuoi: cuoi, vtHomNay: vtNgay_(homNay), khop: nvKhopBG_(bg), link: URL_CHINH + "?nv=" + nvKhoa_(), gio: nvGio_(),
+    vtCuoi: cuoi, vtHomNay: vtNgay_(homNay), khop: nvKhopBG_(bg), link: goc_() + "nv=" + nvKhoa_(), gio: nvGio_(),
     kh: khgDoc_(Utilities.formatDate(new Date(now.getTime() - 45 * 864e5), tz, "yyyy-MM-dd"), Utilities.formatDate(new Date(now.getTime() + 62 * 864e5), tz, "yyyy-MM-dd")) };
 }
 // Ảnh cửa hàng của nhân viên để riêng tư trên Drive; app quản lý (đã đăng nhập) xem qua hàm này. lon = true: ảnh gốc, ngược lại ảnh nhỏ.
@@ -2241,7 +2246,7 @@ function qlChienDich(k, viec, g) {
 
 // ===== YÊU CẦU WEB <-> BÁO GIÁ: khi bấm "Link khách" cho 1 báo giá, khớp SĐT với khách đã gửi yêu cầu =====
 // -> trang theo dõi của khách hiện báo giá + nút Đồng ý; nếu khách để lại email thì tự gửi mail (1 lần).
-function ycLinkTheoDoi_(id) { return URL_CHINH + "?yc&ma=" + encodeURIComponent(id) + "&t=" + kyTen_("yc" + id); }
+function ycLinkTheoDoi_(id) { return goc_() + "yc&ma=" + encodeURIComponent(id) + "&t=" + kyTen_("yc" + id); }
 function soTien_(v) { return String(Math.round(+v || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ".") + " đ"; }
 function ycTimBaoGia_(s9) {   // báo giá mới nhất của SĐT này đã có link khách
   const sb = sheet_("BaoGia", HEAD_BG), nb = sb.getLastRow();
@@ -2262,7 +2267,7 @@ function ycXem_(id) {
   if (!b) b = ycTimBaoGia_(String(r[3]).replace(/\D/g, "").slice(-9));
   return { id: String(r[0]), ten: String(r[2]), dv: String(r[4]), dt: +r[5] || 0, kv: String(r[6]), uoc: String(r[8]), tt: String(r[11] || "moi"),
     luc: r[1] instanceof Date ? Utilities.formatDate(r[1], tz, "dd/MM/yyyy HH:mm") : "",
-    bg: b ? { so: String(b[0]), tong: +b[8] || 0, tt: ttMa_(b[14]), dong: String(b[22] || ""), thu: +b[16] || 0, mg: !/^HD/.test(String(b[0])) && ttMa_(b[14]) === "xong" && mgCfg_().pct ? mgThe_(String(b[0])) : null, lk: urlKho_() + "?xem=" + encodeURIComponent(String(b[0])) + "&k=" + kyTen_(String(b[0])) } : null };
+    bg: b ? { so: String(b[0]), tong: +b[8] || 0, tt: ttMa_(b[14]), dong: String(b[22] || ""), thu: +b[16] || 0, mg: !/^HD/.test(String(b[0])) && ttMa_(b[14]) === "xong" && mgCfg_().pct ? mgThe_(String(b[0])) : null, lk: goc_() + "xem=" + encodeURIComponent(String(b[0])) + "&k=" + kyTen_(String(b[0])) } : null };
 }
 function ycGanBaoGia_(so) {
   const sb = sheet_("BaoGia", HEAD_BG), i = timDong_(sb, so);
@@ -2279,7 +2284,7 @@ function ycGanBaoGia_(so) {
   sh.getRange(dong, 12, 1, 4).setValues([[String(v[j][11]) === "moi" || String(v[j][11]) === "goi" ? "bao" : String(v[j][11]), new Date(), String(v[j][13] || ""), so]]);
   const email = String(v[j][13] || "").trim();
   if (!email || v[j][15] || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return;
-  const c = qlCfg_(), cty = String(c.tencty || "VIEGREEN"), link = urlKho_() + "?xem=" + encodeURIComponent(so) + "&k=" + kyTen_(so);
+  const c = qlCfg_(), cty = String(c.tencty || "VIEGREEN"), link = goc_() + "xem=" + encodeURIComponent(so) + "&k=" + kyTen_(so);
   const e = function (s) { return String(s || "").replace(/[&<>"]/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]; }); };
   const html = '<div style="font-family:Arial,sans-serif;font-size:15px;color:#10201d;max-width:560px">'
     + "<p>Chào " + e(v[j][2]) + ",</p><p>" + e(cty) + " gửi anh/chị <b>báo giá " + e(so) + "</b> cho " + e(v[j][4]) + (r[8] ? ": tổng <b>" + soTien_(r[8]) + "</b>" : "") + ".</p>"
@@ -2342,7 +2347,7 @@ function mgKiem_(ma, so) {
 function mgCongKhai_(ma) { if (!ma) return null; try { const k = mgKiem_(ma, ""); return { ma: k.ma, pct: k.pct, max: k.max }; } catch (x) { return null; } }
 function mgThe_(so) {   // mã tặng khách của 1 công trình đã xong (cho trang khảo sát / theo dõi)
   const c = mgCfg_(), ma = maGiamCua_(so);
-  return { ma: ma, pct: c.pct, max: c.max, link: URL_CHINH + "?yc&nguon=gioithieu&mg=" + ma, dung: mgDs_().some(function (x) { return x.ma === ma; }) };
+  return { ma: ma, pct: c.pct, max: c.max, link: goc_() + "yc&nguon=gioithieu&mg=" + ma, dung: mgDs_().some(function (x) { return x.ma === ma; }) };
 }
 // Lưu báo giá -> ghi / gỡ lượt dùng mã theo ô "Mã giảm giá" của báo giá đó
 function mgGhi_(so, khach, f) {
@@ -2993,7 +2998,7 @@ function trangLoi_(t, tieu) {
     + ".ic{width:60px;height:60px;border-radius:18px;margin:0 auto 16px;display:grid;place-items:center;color:#fff;font-size:28px;font-weight:800;background:linear-gradient(135deg,#0d9488,#10b981 55%,#84cc16);box-shadow:0 14px 30px rgba(16,185,129,.4)}"
     + "h1{font-size:20px;margin:0 0 8px;letter-spacing:-.01em}p{margin:0;color:#36524c;font-size:15px;line-height:1.55}.vg{margin-top:22px;font-size:12px;font-weight:700;letter-spacing:2px;color:#0d8a75}"
     + "</style></head><body><div class=\"the\"><div class=\"ic\">!</div><h1>" + e(tieu || "Không mở được trang") + "</h1><p>" + e(t) + "</p><div class=\"vg\">VIEGREEN</div></div></body></html>";
-  return ganFavicon_(HtmlService.createHtmlOutput(html).setTitle("VIEGREEN").addMetaTag("viewport", "width=device-width, initial-scale=1"));
+  return ganFavicon_(HtmlService.createHtmlOutput(html).setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL).setTitle("VIEGREEN").addMetaTag("viewport", "width=device-width, initial-scale=1"));
 }
 
 
@@ -3152,7 +3157,7 @@ function banXem_() {
     return { so: o.so, ngay: o.ngay, khach: o.khach, sdt: o.sdt || "", dl: o.dl || "", dong: (o.dong || []).map(function (x) { return { ma: x.ma, sl: +x.sl || 0, gia: +x.gia || 0 }; }), giam: +o.giam || 0, giamPct: !!o.giamPct, vat: +o.vat || 0,
       tong: tienPhieu_(o), thu: +o.thu || 0, giao: o.giao || null, nv: o.nv || "", nguoi: o.nguoi || "", kho: o.kho, px: o.px || "", nguon: o.nguon || "ban", nvId: o.nvId || "", gc: o.gc || "", lsThu: (o.lsThu || []).slice(-10), ngayTru: o.ngayTru || "" };
   });
-  return { dl: dlDs_().map(function (x) { x.cs = x.cs.slice(-15); return x; }), px: don.concat(pxDs_()), cap: DL_CAP, linkGH: URL_CHINH + "?gh=" + ghKhoa_(), homNay: Utilities.formatDate(new Date(), tz, "yyyy-MM-dd") };
+  return { dl: dlDs_().map(function (x) { x.cs = x.cs.slice(-15); return x; }), px: don.concat(pxDs_()), cap: DL_CAP, linkGH: goc_() + "gh=" + ghKhoa_(), homNay: Utilities.formatDate(new Date(), tz, "yyyy-MM-dd") };
 }
 // Đơn chờ giao cho trang người giao hàng
 function ghCho_() {

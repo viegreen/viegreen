@@ -993,7 +993,7 @@ function veMenu() {
   s.insertAdjacentHTML("beforeend", `<button class="nav them-m${["tq","bg","lich","no"].includes(trang) ? "" : " on"}" data-them-m="1">${svg('<path d="M4 6h16M4 12h16M4 18h16"/>')}${["tq","bg","lich","no"].includes(trang) ? "Thêm" : esc(MENU.find(m => m[0] === trang)[1])}${khac ? `<span class="so">${khac}</span>` : ""}</button>`);
   let mm = $("menu-m"); if (!mm) { mm = document.createElement("div"); mm.id = "menu-m"; document.body.appendChild(mm); }
   mm.innerHTML = `<div class="tam"><h3>Tất cả mục<button class="btn nho" data-app-mo="1" style="margin-left:auto">Các app</button><button class="btn nho" data-tk-mo="1" style="margin-left:6px">Tài khoản</button><button class="btn nho" data-dong-m="1" style="margin-left:6px">Đóng</button></h3><div class="luoi-m">${MENU.map(([k, t]) => `<button class="${k === trang ? "on" : ""}" data-k="${k}">${svg(IC[k])}${t}${dem[k] ? `<span class="so">${dem[k]}</span>` : ""}</button>`).join("")}</div></div>`;
-  s.insertAdjacentHTML("beforeend", `<div class="day"><b>${esc((D && D.caiDat && D.caiDat.tencty) || "VIEGREEN")}</b>${D ? "Số liệu cập nhật " + esc(D.luc) : "Đang tải…"}${THAT ? "" : "<br>Bản mẫu – dữ liệu minh hoạ"}<br>Phiên bản 110</div>`);
+  s.insertAdjacentHTML("beforeend", `<div class="day"><b>${esc((D && D.caiDat && D.caiDat.tencty) || "VIEGREEN")}</b>${D ? "Số liệu cập nhật " + esc(D.luc) : "Đang tải…"}${THAT ? "" : "<br>Bản mẫu – dữ liệu minh hoạ"}<br>Phiên bản 111</div>`);
 }
 function ve() {
   veMenu();
