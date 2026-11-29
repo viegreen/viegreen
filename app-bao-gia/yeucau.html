@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<base target="_top">
+<title>Báo giá vệ sinh nhanh · VIEGREEN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--bg:#eef3f1;--panel:#fff;--panel2:#f6faf8;--ink:#10201d;--muted:#61736f;--line:#e2ebe7;--accent:#0e7a6b;--accent-soft:#e2f4ef;--grad:linear-gradient(135deg,#17a383,#0b6157);--bad:#c0352b;--sh:0 1px 2px rgba(10,40,35,.05),0 10px 30px rgba(10,40,35,.08);--font:"Be Vietnam Pro",system-ui,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0a1412;--panel:#121f1c;--panel2:#172824;--ink:#e4efec;--muted:#93aaa5;--line:#22372f;--accent:#4fd1b5;--accent-soft:#163631;--bad:#ff8d82;color-scheme:dark}}
+*{box-sizing:border-box} html,body{margin:0}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+.dau{background:var(--grad);color:#fff;padding:22px 18px 70px;text-align:center}
+.dau img{width:56px;height:56px;border-radius:16px;background:#fff;padding:5px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.dau h1{margin:12px 0 4px;font-size:23px;line-height:1.25}
+.dau p{margin:0;opacity:.92;font-size:14px}
+.cam{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.cam span{background:rgba(255,255,255,.16);border-radius:20px;padding:5px 11px;font-size:12.5px;font-weight:600}
+.khung{max-width:540px;margin:-50px auto 0;padding:0 14px 40px;display:grid;gap:14px;position:relative}
+.the{background:var(--panel);border-radius:20px;box-shadow:var(--sh);padding:18px}
+.the h2{margin:0 0 4px;font-size:17px} .the .phu{color:var(--muted);font-size:13px;margin:0 0 12px}
+.buoc{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-size:13px;font-weight:700;margin-right:8px;vertical-align:-3px}
+.dv{display:grid;gap:8px}
+.dv label{display:flex;gap:11px;align-items:flex-start;border:1.5px solid var(--line);border-radius:14px;padding:11px 12px;cursor:pointer;background:var(--panel2)}
+.dv label:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.dv input{margin-top:4px;accent-color:var(--accent)}
+.dv b{display:block;font-size:14.5px} .dv small{color:var(--muted);font-size:12.5px}
+label.f{display:grid;gap:5px;font-weight:600;font-size:13.5px;margin-top:12px}
+label.f small{font-weight:400;color:var(--muted)}
+.f input,.f select,.f textarea{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--panel2);width:100%;font-weight:400;font-size:15px}
+.f textarea{min-height:70px;resize:vertical}
+.hai{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:15px;padding:15px;font-weight:700;font-size:16px;cursor:pointer;margin-top:16px;background:var(--grad);color:#fff;box-shadow:0 8px 20px rgba(14,122,107,.3);text-decoration:none}
+.btn.phu2{background:var(--panel2);color:var(--ink);box-shadow:none;border:1px solid var(--line)}
+.btn:disabled{opacity:.6}
+.gia{border-radius:16px;background:var(--accent-soft);padding:16px;text-align:center;margin-top:14px}
+.gia small{display:block;color:var(--muted);font-size:12.5px}
+.gia b{display:block;font-size:24px;color:var(--accent);margin:4px 0}
+.loi{color:var(--bad);font-size:13.5px;margin-top:8px}
+.an{display:none}
+.xong{text-align:center}
+.xong .vong{width:70px;height:70px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin:0 auto 10px;font-size:34px}
+.lh{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cuoi{text-align:center;color:var(--muted);font-size:12.5px;padding:6px 10px}
+.bay{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+:root{--bg:#eef3f1;--panel:#fff;--panel2:#f6faf8;--ink:#10201d;--muted:#61736f;--line:#e2ebe7;--accent:#0e7a6b;--accent-soft:#e2f4ef;--bad:#c0352b;color-scheme:light}html{background:linear-gradient(180deg,#f8fdfb 0%,#eef8f4 55%,#e7f4ef 100%) fixed;color-scheme:light;min-height:100%}body{background:transparent!important;position:relative}body::before{content:'';position:fixed;inset:-12vmax;z-index:-1;pointer-events:none;background:radial-gradient(38vmax 38vmax at 10% 8%,rgba(94,234,212,.55),transparent 70%),radial-gradient(34vmax 34vmax at 95% 12%,rgba(190,242,100,.45),transparent 70%),radial-gradient(40vmax 40vmax at 55% 100%,rgba(125,211,252,.38),transparent 70%);animation:vgTroi 26s ease-in-out infinite alternate}body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(13,110,96,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(13,110,96,.06) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse 85% 60% at 50% 18%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 85% 60% at 50% 18%,#000 20%,transparent 75%)}@keyframes vgTroi{0%{transform:translate(0,0) scale(1)}100%{transform:translate(3vmax,2vmax) scale(1.06)}}@media (prefers-reduced-motion:reduce){body::before{animation:none}}body{font-family:'Be Vietnam Pro',system-ui,'Segoe UI',Roboto,sans-serif}.dau{background:radial-gradient(60% 130% at 88% 0%,rgba(190,242,100,.38),transparent 60%),radial-gradient(55% 110% at 6% 100%,rgba(94,234,212,.38),transparent 62%),linear-gradient(135deg,#053a33 0%,#0a5d53 45%,#0d9488 100%)!important;position:relative;overflow:hidden}.dau::after{content:'';position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:30px 30px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);mask-image:linear-gradient(180deg,#000,transparent 85%)}.dau img{box-shadow:0 10px 26px rgba(0,0,0,.25),0 0 0 4px rgba(255,255,255,.18)}.dau h1{font-size:25px;letter-spacing:-.02em}.cam span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px)}.the{background:rgba(255,255,255,.9)!important;backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);border:1px solid rgba(255,255,255,.92)!important;box-shadow:0 24px 60px -26px rgba(8,73,63,.30),0 0 0 1px rgba(13,110,96,.05),inset 0 1px 0 #fff!important;border-radius:22px}.the{background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(255,255,255,.86))!important}.btn:not(.phu2){background:linear-gradient(110deg,#0d9488 0%,#10b981 55%,#65a30d 100%)!important;background-size:160% 100%!important;color:#fff!important;border:0!important;box-shadow:0 12px 26px -8px rgba(16,185,129,.55),inset 0 1px 0 rgba(255,255,255,.3)!important;transition:background-position .4s,transform .15s,box-shadow .2s}.btn:not(.phu2):hover:not(:disabled){background-position:100% 0!important;transform:translateY(-1px)}.btn.phu2{background:rgba(255,255,255,.85)!important;border:1.5px solid rgba(20,184,166,.35)!important;color:#0b6b5c!important}.btn.phu2:hover{border-color:#14b8a6!important;box-shadow:0 0 0 4px rgba(20,184,166,.12)!important}.f input,.f select,.f textarea{background:rgba(255,255,255,.82)!important;border:1.5px solid rgba(13,110,96,.16)!important;border-radius:12px;transition:border-color .15s,box-shadow .2s}.f input:focus,.f select:focus,.f textarea:focus{outline:0!important;border-color:#14b8a6!important;box-shadow:0 0 0 4px rgba(20,184,166,.16)!important;background:#fff!important}.dv label{background:rgba(255,255,255,.6)!important;border-color:rgba(13,110,96,.14)!important;transition:border-color .15s,box-shadow .2s,transform .15s}.dv label:hover{border-color:rgba(20,184,166,.5)!important}.dv label:has(input:checked){background:linear-gradient(135deg,rgba(94,234,212,.22),rgba(190,242,100,.2))!important;border-color:#14b8a6!important;box-shadow:0 0 0 3px rgba(20,184,166,.14)}.buoc{background:linear-gradient(135deg,#0d9488,#65a30d)!important;box-shadow:0 4px 10px rgba(16,185,129,.35)}.gia{background:linear-gradient(135deg,rgba(94,234,212,.22),rgba(190,242,100,.22))!important;border:1px solid rgba(20,184,166,.25)}.gia b{background:linear-gradient(90deg,#0d9488,#65a30d);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+</style>
+</head>
+<body>
+<img id="logo-goc" src="data:image/jpeg;base64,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" alt="" hidden>
+<div class="dau"><img id="logo" alt="VIEGREEN"><h1>Báo giá vệ sinh trong 30 giây</h1><p id="cty"></p>
+  <div class="cam"><span>✓ Khảo sát miễn phí</span><span>✓ Gọi lại nhanh</span><span>✓ Có hoá đơn VAT</span></div></div>
+<div class="khung" id="app"></div>
+<script>
+let CH = {}; try { CH = <?!= cauHinh ?>; } catch (e) { CH = {}; }
+const THAT = typeof google !== "undefined" && google.script && google.script.run;
+const $ = id => document.getElementById(id);
+const esc = s => String(s === undefined || s === null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const tr = n => (Math.round(n / 1e5) / 10).toLocaleString("vi-VN") + " triệu";
+const so = s => String(s || "").replace(/[^\d+]/g, "");
+if (!THAT) CH = {cty: "Công ty TNHH VIEGREEN", dt: "0989 000 000", fb: "facebook.com/viegreenbn", dc: "Bắc Ninh", nguon: "facebook",
+  dv: [{i: 0, ten: "Vệ sinh sau xây dựng", dv: "m²", moTa: "tẩy sơn, xi măng, keo; lau kính; hút bụi, chà sàn"}, {i: 1, ten: "Vệ sinh nhà xưởng", dv: "m²", moTa: "quét hút bụi, chà sàn máy"}, {i: 2, ten: "Vệ sinh định kỳ văn phòng", dv: "m²", moTa: "lau bàn ghế, sàn, kính, nhà vệ sinh"}],
+  kv: ["TP Bắc Ninh", "Yên Phong", "Quế Võ", "Từ Sơn", "Tiên Du", "Hà Nội"]};
+$("logo").src = ($("logo-goc") || {}).src || "";
+$("cty").textContent = (CH.cty || "VIEGREEN") + (CH.dc ? " · " + CH.dc : "");
+let UOC = null;
+const goi = (fn, ...a) => new Promise((ok, loi) => {
+  if (!THAT) { setTimeout(() => ok(fn === "ycUocTinh" ? {thap: 3200000, cao: 3900000, ten: "Vệ sinh sau xây dựng", dv: "m²", ngay: 1} : {ok: true, uoc: UOC, theoDoi: "#"}), 400); return; }
+  google.script.run.withSuccessHandler(s => ok(typeof s === "string" ? JSON.parse(s) : s)).withFailureHandler(loi)[fn](...a);
+});
+const tien = n => Math.round(+n || 0).toLocaleString("vi-VN") + " đ";
+const mgChu = m => `giảm ${m.pct}%${m.max ? " (tối đa " + tien(m.max) + ")" : ""}`;
+function veForm() {
+  const dsDv = (CH.dv || []).map(d => `<label><input type="radio" name="dv" value="${d.i}"><span><b>${esc(d.ten)}</b><small>${esc(d.moTa || "")}</small></span></label>`).join("") +
+    '<label><input type="radio" name="dv" value="hang"><span><b>Mua nước giặt, hoá chất vệ sinh</b><small>Giao tận nơi, giá sỉ cho tiệm giặt, nhà hàng, khách sạn</small></span></label>';
+  $("app").innerHTML = `${CH.mg ? `<section class="the" style="border:2px dashed var(--accent)"><h2>🎁 Bạn được tặng mã ${esc(CH.mg.ma)}</h2><p class="phu" style="margin:0">Báo giá chính thức sẽ ${mgChu(CH.mg)}. Mã đã điền sẵn ở dưới.</p></section>` : ""}
+  <section class="the"><h2><span class="buoc">1</span>Bạn cần làm gì?</h2><p class="phu">Chọn dịch vụ, nhập diện tích để xem giá ước tính ngay.</p>
+    <div class="dv" id="dv">${dsDv}</div>
+    <div id="o-dt"><div class="hai"><label class="f"><span id="nhan-dt">Diện tích</span> <small id="don-vi">(m²)</small><input id="dt" type="number" inputmode="numeric" min="1" placeholder="VD: 300"></label>
+    <label class="f">Khu vực<select id="kv">${(CH.kv || []).map((k, i) => `<option value="${i}">${esc(k)}</option>`).join("")}<option value="-1">Khu vực khác</option></select></label></div>
+    <button class="btn phu2" id="xem-gia">Xem giá ước tính</button><div id="gia"></div></div></section>
+  <section class="the"><h2><span class="buoc">2</span>Để lại số điện thoại</h2><p class="phu">VIEGREEN gọi lại tư vấn và hẹn khảo sát miễn phí, báo giá chính xác.</p>
+    <div class="hai"><label class="f">Họ tên<input id="ten" autocomplete="name" placeholder="VD: Anh Minh"></label><label class="f">Số điện thoại<input id="sdt" type="tel" inputmode="tel" autocomplete="tel" placeholder="09xx xxx xxx"></label></div>
+    <label class="f">Email <small>(không bắt buộc – để nhận báo giá qua email)</small><input id="email" type="email" inputmode="email" autocomplete="email" placeholder="ten@congty.vn"></label>
+    <label class="f">Địa chỉ công trình <small>(không bắt buộc)</small><input id="dc" autocomplete="street-address" placeholder="Số nhà, đường, phường/xã"></label>
+    <label class="f">Ghi chú <small>(không bắt buộc)</small><textarea id="gc" placeholder="VD: nhà 3 tầng mới xây, cần làm trước ngày 20"></textarea></label>
+    <label class="f">Bạn biết VIEGREEN qua đâu?<select id="nguon">${["", "Facebook", "Zalo", "Google", "Người quen giới thiệu", "Khác"].map(x => `<option value="${x}"${x.toLowerCase().startsWith(String(CH.nguon || "-").toLowerCase()) ? " selected" : ""}>${x || "— Chọn —"}</option>`).join("")}</select></label>
+    ${CH.mgBat || CH.mg ? `<label class="f">Mã giảm giá / giới thiệu <small>(nếu có)</small><input id="mg" autocomplete="off" maxlength="12" style="text-transform:uppercase" placeholder="VD: VG3F9A2C" value="${esc(CH.mg ? CH.mg.ma : "")}"></label>` : ""}
+    <div class="bay"><input id="web" tabindex="-1" autocomplete="off"></div>
+    <button class="btn" id="gui">Gửi yêu cầu báo giá</button><div class="loi" id="loi"></div></section>
+  <div class="cuoi">${esc(CH.cty || "")}${CH.dt ? ` · Hotline <a href="tel:${esc(so(CH.dt))}">${esc(CH.dt)}</a>` : ""}${CH.fb ? ` · ${esc(CH.fb)}` : ""}</div>`;
+}
+document.addEventListener("click", e => { const a = e.target.closest && e.target.closest("[data-toi-sdt]"); if (!a || !$("sdt")) return; e.preventDefault(); $("sdt").scrollIntoView({behavior: "smooth", block: "center"}); $("sdt").focus(); });
+const chon = () => (document.querySelector('input[name="dv"]:checked') || {}).value;
+document.addEventListener("change", e => {
+  if (e.target.name === "dv") {
+    const v = chon(), d = (CH.dv || []).find(x => String(x.i) === v);
+    $("o-dt").classList.toggle("an", v === "hang");
+    const gio = /giờ/i.test((d && d.dv) || "");
+    if (veForm.gio !== undefined && veForm.gio !== gio) $("dt").value = "";
+    veForm.gio = gio;
+    $("don-vi").textContent = gio ? "" : "(" + ((d && d.dv) || "m²") + ")";
+    $("nhan-dt").textContent = gio ? "Số giờ" : "Diện tích";
+    $("dt").placeholder = gio ? "VD: 2" : "VD: 300";
+    $("gia").innerHTML = ""; UOC = null;
+  }
+});
+async function xemGia(nut) {
+  const i = chon(), dt = +$("dt").value;
+  if (i === undefined) { $("gia").innerHTML = '<div class="loi">Chọn một dịch vụ ở trên</div>'; return; }
+  if (!dt) { $("gia").innerHTML = '<div class="loi">Nhập ' + $("nhan-dt").textContent.toLowerCase() + '</div>'; $("dt").focus(); return; }
+  nut.disabled = true; nut.textContent = "Đang tính…";
+  try {
+    UOC = await goi("ycUocTinh", {i, dt, kv: $("kv").value});
+    $("gia").innerHTML = UOC ? `<div class="gia"><small>Giá ước tính ${esc(UOC.ten)} · ${UOC.dg ? `${(+UOC.sl || dt).toLocaleString("vi-VN")} ${esc(UOC.dv)} × ${tien(UOC.dg)}/${esc(UOC.dv)}${+UOC.sl > dt ? ` (tối thiểu ${(+UOC.sl).toLocaleString("vi-VN")} ${esc(UOC.dv)})` : ""}${+UOC.toiThieu ? ` · áp đơn tối thiểu ${tien(UOC.toiThieu)}` : ""}` : `${dt.toLocaleString("vi-VN")} ${esc(UOC.dv)}`}</small><b>${UOC.thap === UOC.cao ? tien(UOC.thap) : tr(UOC.thap) + " – " + tr(UOC.cao)}</b><small>Chưa gồm VAT${UOC.thap === UOC.cao ? (/giờ/i.test(UOC.dv) ? "" : " · giá tham khảo, chốt sau khảo sát miễn phí") : " · giá chính xác sau khảo sát miễn phí"}${CH.mg ? " · mã " + esc(CH.mg.ma) + " " + mgChu(CH.mg) : ""}</small></div><div class="goi-y" style="margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--accent-soft);color:var(--accent);font-weight:600;line-height:1.45">📞 Để lại số điện thoại để được tư vấn miễn phí và nhận <b>giá tốt hơn</b> giá ước tính ở trên. <a href="#sdt" data-toi-sdt="1" style="color:inherit;text-decoration:underline;white-space:nowrap">Để lại số ngay ↓</a></div>` : '<div class="loi">Dịch vụ này cần khảo sát để báo giá. Để lại số điện thoại ở dưới nhé.</div>';
+  } catch (x) { $("gia").innerHTML = '<div class="loi">Chưa tính được, vui lòng để lại số điện thoại.</div>'; }
+  nut.disabled = false; nut.textContent = "Xem giá ước tính";
+}
+async function gui(nut) {
+  const sdt = so($("sdt").value);
+  $("loi").textContent = "";
+  if (!$("ten").value.trim()) { $("loi").textContent = "Vui lòng nhập họ tên"; $("ten").focus(); return; }
+  if (sdt.replace(/\D/g, "").length < 9) { $("loi").textContent = "Số điện thoại chưa đúng"; $("sdt").focus(); return; }
+  const i = chon();
+  nut.disabled = true; nut.textContent = "Đang gửi…";
+  try {
+    const r = await goi("ycGui", {i: i === undefined ? "" : i, dt: $("dt") ? +$("dt").value || "" : "", kv: $("kv") ? $("kv").value : "", ten: $("ten").value.trim(), sdt, email: $("email").value.trim(), dc: $("dc").value.trim(), gc: $("gc").value.trim(), nguon: $("nguon").value || CH.nguon || "", mg: $("mg") ? $("mg").value.trim() : "", web: $("web").value});
+    const u = r && r.uoc;
+    $("app").innerHTML = `<section class="the xong"><div class="vong">✓</div><h2>Đã nhận yêu cầu!</h2><p class="phu">VIEGREEN sẽ gọi lại cho ${esc($("ten") ? $("ten").value : "bạn")} sớm nhất (trong giờ hành chính thường dưới 30 phút).</p>
+      ${u ? `<div class="gia"><small>Giá ước tính</small><b>${tr(u.thap)} – ${tr(u.cao)}</b><small>Chưa gồm VAT</small></div>` : ""}
+      ${r && r.theoDoi ? `<div class="gia" style="background:var(--panel2);text-align:left"><b style="font-size:15px;color:var(--ink)">📌 Trang theo dõi báo giá của bạn</b><small style="font-size:13px;margin-top:4px">Báo giá chính thức sẽ hiện ở đây${$("email") && $("email").value.trim() ? " và được gửi về email của bạn" : ""}. Hãy lưu lại (thêm vào dấu trang hoặc chụp màn hình).</small><a class="btn phu2" href="${esc(r.theoDoi)}" style="margin-top:10px">Mở trang theo dõi</a></div>` : ""}
+      ${CH.dt ? `<div class="lh"><a class="btn" href="tel:${esc(so(CH.dt))}">Gọi ngay</a><a class="btn phu2" href="https:\/\/zalo.me/${esc(so(CH.dt).replace(/^\+84/, "0"))}" target="_blank">Nhắn Zalo</a></div>` : ""}</section>`;
+    window.scrollTo(0, 0);
+  } catch (x) { nut.disabled = false; nut.textContent = "Gửi yêu cầu báo giá"; $("loi").textContent = (x && x.message) || "Chưa gửi được, vui lòng gọi hotline"; }
+}
+function veTheoDoi() {
+  const y = CH.theoDoi || {};
+  if (y.loi) { $("app").innerHTML = `<section class="the xong"><h2>${esc(y.loi)}</h2><p class="phu">Link theo dõi không đúng hoặc yêu cầu đã bị xoá.</p><button class="btn" data-moi="1">Gửi yêu cầu báo giá mới</button></section>`; return; }
+  const b = y.bg, buoc = [["Đã nhận yêu cầu", true], ["Đã liên hệ tư vấn", y.tt !== "moi" || !!b], ["Đã có báo giá", !!b], ["Đồng ý báo giá", !!(b && (b.dong || b.tt === "chot" || b.tt === "xong"))]];
+  $("app").innerHTML = `<section class="the"><h2>Yêu cầu của ${esc(y.ten)}</h2><p class="phu">${esc(y.dv)}${y.dt ? " · " + y.dt.toLocaleString("vi-VN") + " m²" : ""}${y.kv ? " · " + esc(y.kv) : ""}${y.luc ? " · gửi lúc " + esc(y.luc) : ""}</p>
+    <div style="display:grid;gap:8px">${buoc.map(([t, ok], i) => `<div style="display:flex;gap:10px;align-items:center;font-weight:600;color:${ok ? "var(--accent)" : "var(--muted)"}"><span class="buoc" style="margin:0;background:${ok ? "var(--accent)" : "var(--line)"};color:${ok ? "#fff" : "var(--muted)"}">${ok ? "✓" : i + 1}</span>${t}</div>`).join("")}</div></section>
+  ${b ? `<section class="the"><h2>Báo giá ${esc(b.so)}</h2><div class="gia"><small>Tổng giá trị</small><b>${tr(b.tong)}</b><small>${b.dong ? "Bạn đã đồng ý báo giá này – VIEGREEN sẽ liên hệ xếp lịch." : "Bấm nút dưới để xem chi tiết từng hạng mục và đồng ý"}</small></div>${b.thu ? `<p class="phu" style="margin:10px 0 0">✓ Đã thanh toán <b>${tien(b.thu)}</b>${b.thu >= b.tong ? " – đủ" : " · còn " + tien(b.tong - b.thu)}</p>` : ""}<a class="btn" href="${esc(b.lk)}">Xem báo giá chi tiết${b.dong ? "" : " & Đồng ý"}</a></section>
+    ${b.mg ? `<section class="the" style="border:2px dashed var(--accent)"><h2>🎁 Quà cảm ơn: mã ${esc(b.mg.ma)}</h2><p class="phu">${b.mg.dung ? "Mã đã được sử dụng. Cảm ơn bạn đã đồng hành cùng VIEGREEN!" : "Mã " + mgChu(b.mg) + " cho lần làm sau, hoặc tặng người quen đặt dịch vụ. Mỗi mã dùng 1 lần."}</p>${b.mg.dung ? "" : `<button class="btn" data-chia="1">Tặng mã cho người quen</button>`}</section>` : ""}`
+       : `<section class="the"><h2>VIEGREEN đang chuẩn bị báo giá</h2><p class="phu">${y.uoc && /^\d+-\d+$/.test(y.uoc) ? "Giá ước tính " + tr(+y.uoc.split("-")[0]) + " – " + tr(+y.uoc.split("-")[1]) + ". " : ""}Báo giá chính thức sẽ hiện ngay tại trang này. Mở lại trang này để xem cập nhật mới nhất.</p></section>`}
+  ${CH.dt ? `<div class="lh"><a class="btn" href="tel:${esc(so(CH.dt))}">Gọi VIEGREEN</a><a class="btn phu2" href="https:\/\/zalo.me/${esc(so(CH.dt).replace(/^\+84/, "0"))}" target="_blank">Nhắn Zalo</a></div>` : ""}
+  <div class="cuoi"><a href="#" data-moi="1">Gửi yêu cầu báo giá khác</a></div>`;
+}
+document.addEventListener("click", e => {
+  if (e.target.closest("[data-chia]")) {
+    const m = ((CH.theoDoi || {}).bg || {}).mg; if (!m) return;
+    const t = `Mình tặng bạn mã ${m.ma} ${mgChu(m)} khi đặt dịch vụ vệ sinh VIEGREEN. Bấm link để xem giá và gửi yêu cầu: ${m.link}`;
+    if (navigator.share) { navigator.share({text: t}).catch(() => {}); return; }
+    try { navigator.clipboard.writeText(t); } catch (x) {}
+    e.target.closest("[data-chia]").textContent = "Đã chép lời mời – dán vào Zalo / Facebook để gửi"; return;
+  }
+  if (e.target.closest("[data-moi]")) { e.preventDefault(); CH.theoDoi = null; veForm(); window.scrollTo(0, 0); return; }
+  const t = e.target.closest("button"); if (!t) return;
+  if (t.id === "xem-gia") xemGia(t);
+  if (t.id === "gui") gui(t);
+});
+if (CH.theoDoi) veTheoDoi(); else veForm();
+</script>
+</body>
+</html>

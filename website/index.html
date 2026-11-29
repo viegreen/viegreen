@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VieGreen – Dịch vụ vệ sinh Lục Nam, Bắc Ninh</title>
+<meta name="description" content="VieGreen nhận vệ sinh trường học, nhà ở, văn phòng, vệ sinh sau xây dựng tại Lục Nam, Bắc Lũng và Bắc Ninh. Báo giá rõ từng hạng mục, có ảnh trước và sau. Hotline/Zalo 0922 225 263.">
+<link rel="icon" href="icon.png">
+<meta property="og:title" content="VieGreen – Chăm sóc không gian, Tri ân cội nguồn">
+<meta property="og:description" content="Vệ sinh trường học, nhà ở, văn phòng, sau xây dựng tại Lục Nam – Bắc Ninh. Hotline/Zalo 0922 225 263.">
+<meta property="og:image" content="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --xanh:#0d6b61; --xanh-dam:#08463f; --la:#6cb33f; --nen:#f6f8f5; --the:#ffffff;
+  --chu:#1d2b28; --phu:#5b6b67; --vien:#dfe7e3; --nhat:#e8f3ee;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--chu);background:var(--nen);line-height:1.6;font-size:16px}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+
+/* Đầu trang */
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--vien)}
+.dau{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.dau img{height:42px;width:auto;display:block}
+.dau nav{display:flex;gap:22px;font-size:15px;font-weight:500}
+.dau nav a{text-decoration:none;color:var(--phu)}
+.dau nav a:hover{color:var(--xanh)}
+.goi{display:inline-flex;align-items:center;gap:8px;background:var(--xanh);color:#fff;text-decoration:none;font-weight:700;padding:9px 16px;border-radius:999px;font-size:15px;white-space:nowrap}
+.goi:hover{background:var(--xanh-dam)}
+@media (max-width:760px){.dau nav{display:none}.dau img{height:36px}}
+
+/* Phần mở đầu */
+.mo{background:linear-gradient(160deg,#0d6b61 0%,#0b5a52 55%,#2f8a3f 100%);color:#fff;padding:64px 0 72px;position:relative;overflow:hidden}
+.mo::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.06)}
+.mo .wrap{position:relative;z-index:1}
+.nhan{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:5px 12px;border-radius:999px;font-size:14px;font-weight:500;margin-bottom:18px}
+.mo h1{font-size:clamp(30px,5.2vw,50px);line-height:1.15;font-weight:800;max-width:760px;letter-spacing:-.5px}
+.mo p.lead{font-size:clamp(16px,2.2vw,19px);opacity:.92;max-width:640px;margin:18px 0 30px}
+.nut{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:12px;font-size:16px;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.chinh{background:#fff;color:var(--xanh-dam)}
+.btn.vien{border:1.5px solid rgba(255,255,255,.6);color:#fff}
+.dien{margin-top:26px;font-size:15px;opacity:.9}
+.dien b{font-size:18px}
+
+/* Khối chung */
+section{padding:64px 0}
+.tieude{max-width:640px;margin-bottom:30px}
+.tieude small{color:var(--xanh);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+.tieude h2{font-size:clamp(24px,3.6vw,34px);line-height:1.25;margin:6px 0 10px;font-weight:800;letter-spacing:-.3px}
+.tieude p{color:var(--phu)}
+
+/* Dịch vụ */
+.luoi{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:900px){.luoi{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.luoi{grid-template-columns:1fr}}
+.the{background:var(--the);border:1px solid var(--vien);border-radius:16px;padding:22px}
+.the .ic{width:44px;height:44px;border-radius:12px;background:var(--nhat);display:grid;place-items:center;color:var(--xanh);margin-bottom:14px}
+.the h3{font-size:18px;margin-bottom:6px}
+.the p{color:var(--phu);font-size:15px}
+.the.noibat{border-color:var(--xanh);box-shadow:0 0 0 3px var(--nhat)}
+.the .tag{display:inline-block;background:var(--xanh);color:#fff;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;margin-bottom:10px}
+
+/* Cách làm */
+.buoc{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:b}
+@media (max-width:800px){.buoc{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.buoc{grid-template-columns:1fr}}
+.buoc div{background:var(--the);border:1px solid var(--vien);border-radius:16px;padding:20px;counter-increment:b}
+.buoc div::before{content:counter(b);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--xanh);color:#fff;font-weight:800;margin-bottom:12px}
+.buoc h3{font-size:17px;margin-bottom:4px}
+.buoc p{color:var(--phu);font-size:15px}
+
+/* Cam kết */
+.camket{background:#fff;border-top:1px solid var(--vien);border-bottom:1px solid var(--vien)}
+.ds{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px}
+@media (max-width:640px){.ds{grid-template-columns:1fr}}
+.ds li{list-style:none;display:flex;gap:12px;align-items:flex-start}
+.ds svg{flex:none;margin-top:3px;color:var(--la)}
+.ds b{display:block}
+.ds span{color:var(--phu);font-size:15px}
+
+/* Ưu đãi */
+.uudai{background:linear-gradient(120deg,#fff7e6,#fff);border:1px solid #f1dcae;border-radius:20px;padding:28px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.uudai h3{font-size:clamp(20px,3vw,26px);font-weight:800;color:#8a5a00}
+.uudai p{color:#6f5a2c}
+.uudai .btn{background:var(--xanh);color:#fff}
+
+/* Khu vực + liên hệ */
+.lienhe{background:var(--xanh-dam);color:#fff}
+.lienhe .tieude small{color:#a9dcc4}
+.lienhe .tieude p{color:#cfe7dd}
+.kenh{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media (max-width:860px){.kenh{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.kenh{grid-template-columns:1fr}}
+.kenh a{display:block;text-decoration:none;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:18px}
+.kenh a:hover{background:rgba(255,255,255,.14)}
+.kenh small{display:block;color:#a9dcc4;font-size:13px;margin-bottom:2px}
+.kenh b{font-size:17px;word-break:break-word}
+.khuvuc{margin-top:22px;color:#cfe7dd;font-size:15px}
+
+footer{background:#06352f;color:#9fc6ba;font-size:14px;padding:22px 0 90px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+
+/* Nút nổi trên điện thoại */
+.noi{position:fixed;left:16px;right:16px;bottom:14px;z-index:20;display:none;gap:10px}
+.noi a{flex:1;text-align:center;text-decoration:none;font-weight:700;padding:13px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.noi .a1{background:var(--xanh);color:#fff}
+.noi .a2{background:#fff;color:var(--xanh-dam);border:1px solid var(--vien)}
+@media (max-width:760px){.noi{display:flex}footer{padding-bottom:96px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap dau">
+    <a href="#"><img src="logo.png" alt="VieGreen – Chăm sóc không gian, Tri ân cội nguồn"></a>
+    <nav>
+      <a href="#dichvu">Dịch vụ</a>
+      <a href="#cachlam">Cách làm việc</a>
+      <a href="#camket">Cam kết</a>
+      <a href="#lienhe">Liên hệ</a>
+    </nav>
+    <a class="goi" href="tel:0922225263">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+      0922 225 263
+    </a>
+  </div>
+</header>
+
+<div class="mo">
+  <div class="wrap">
+    <span class="nhan">Lục Nam · Bắc Lũng · Bắc Ninh</span>
+    <h1>Chăm sóc không gian sạch sẽ cho trường học, nhà ở và văn phòng</h1>
+    <p class="lead">VieGreen nhận vệ sinh định kỳ và tổng vệ sinh, vệ sinh sau xây dựng. Báo giá rõ từng hạng mục, làm xong có ảnh trước và sau để anh chị kiểm tra.</p>
+    <div class="nut">
+      <a class="btn chinh" href="https://script.google.com/macros/s/AKfycbwJX0pLLl98KodPlkcP9AjDBnBucIvGQLF-Yu025OCQ97fuDa0fIpqHG0uxDpO1ADMUjA/exec?yc&amp;nguon=website" target="_blank" rel="noopener">Báo giá trong 30 giây →</a>
+      <a class="btn vien" href="https://zalo.me/0922225263" target="_blank" rel="noopener">Nhắn Zalo</a>
+    </div>
+    <p class="dien">Hotline / Zalo: <b>0922 225 263</b></p>
+  </div>
+</div>
+
+<section id="dichvu">
+  <div class="wrap">
+    <div class="tieude">
+      <small>Dịch vụ</small>
+      <h2>Một đầu mối cho mọi việc làm sạch</h2>
+      <p>Anh chị chỉ cần gọi một số, VieGreen khảo sát và báo giá theo đúng việc cần làm.</p>
+    </div>
+    <div class="luoi">
+      <div class="the noibat">
+        <span class="tag">Dành cho trường học</span>
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></div>
+        <h3>Vệ sinh trường học</h3>
+        <p>Nhân viên thường trực quét sân trường và giữ nhà vệ sinh luôn sạch. Mỗi lượt có phiếu kiểm tra kèm ảnh trước và sau, cuối tháng gửi báo cáo cho nhà trường.</p>
+      </div>
+      <div class="the">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/></svg></div>
+        <h3>Tổng vệ sinh nhà ở, văn phòng</h3>
+        <p>Làm định kỳ hoặc theo đợt: lau kính, cọ nhà vệ sinh, bếp, sàn, sân và máng nước. Hợp với dịp dọn nhà đón Tết.</p>
+      </div>
+      <div class="the">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20"/><path d="M5 20V9l7-5 7 5v11"/><path d="M9 13h6"/></svg></div>
+        <h3>Vệ sinh sau xây dựng</h3>
+        <p>Cạo sơn, keo, xi măng bám, hút bụi, chà sàn, lau kính. Bàn giao công trình sạch, sẵn sàng sử dụng.</p>
+      </div>
+      <div class="the">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></div>
+        <h3>Vệ sinh tấm pin mặt trời</h3>
+        <p>Rửa bụi, rêu, phân chim bằng nước sạch và chổi mềm, không dùng hóa chất mạnh. Liên hệ để khảo sát mái và hệ thống.</p>
+      </div>
+      <div class="the">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M12 4v16M3 12h18"/></svg></div>
+        <h3>Sân Pickleball, Tennis</h3>
+        <p>Xịt rửa mặt sân, sơn kẻ lại vạch theo đúng kích thước sân.</p>
+      </div>
+      <div class="the">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/><path d="M2 21c0-3 1.9-5.4 5.1-6"/></svg></div>
+        <h3>Dịch vụ khác</h3>
+        <p>Khử khuẩn, chăm sóc cây xanh, thông cống, thu gom rác và xà bần, chuyển nhà. Gọi để được tư vấn.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cachlam" style="padding-top:0">
+  <div class="wrap">
+    <div class="tieude">
+      <small>Cách làm việc</small>
+      <h2>Rõ ràng từ lúc báo giá đến lúc bàn giao</h2>
+    </div>
+    <div class="buoc">
+      <div><h3>Khảo sát</h3><p>Xem hiện trạng, chụp ảnh "trước".</p></div>
+      <div><h3>Báo giá</h3><p>Gửi báo giá ghi rõ từng hạng mục, anh chị xác nhận online.</p></div>
+      <div><h3>Làm việc</h3><p>Nhân viên mặc đồng phục, đủ đồ bảo hộ, đúng lịch đã hẹn.</p></div>
+      <div><h3>Nghiệm thu</h3><p>Kiểm tra cùng anh chị, gửi ảnh "sau", hài lòng mới thanh toán.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="camket" class="camket">
+  <div class="wrap">
+    <div class="tieude">
+      <small>Cam kết</small>
+      <h2>Chăm sóc không gian, Tri ân cội nguồn</h2>
+    </div>
+    <ul class="ds">
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><div><b>Minh bạch</b><span>Giá rõ trước khi làm, không phát sinh ngoài báo giá.</span></div></li>
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><div><b>Có bằng chứng</b><span>Ảnh trước và sau cho từng hạng mục.</span></div></li>
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><div><b>An toàn</b><span>Đồ bảo hộ đầy đủ, hóa chất cất giữ cẩn thận, nhất là ở trường học.</span></div></li>
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><div><b>Tận tâm</b><span>Làm kỹ từng góc, nghiệm thu cùng khách khi bàn giao.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section style="padding-bottom:0">
+  <div class="wrap">
+    <div class="uudai">
+      <div>
+        <h3>Tổng vệ sinh đón Tết 2027</h3>
+        <p>Đặt lịch trước 31/12/2026 được giảm 10%, tối đa 300.000 đ.</p>
+      </div>
+      <a class="btn" href="https://script.google.com/macros/s/AKfycbwJX0pLLl98KodPlkcP9AjDBnBucIvGQLF-Yu025OCQ97fuDa0fIpqHG0uxDpO1ADMUjA/exec?yc&amp;nguon=website" target="_blank" rel="noopener">Đặt lịch ngay →</a>
+    </div>
+  </div>
+</section>
+
+<section id="lienhe" class="lienhe" style="margin-top:64px">
+  <div class="wrap">
+    <div class="tieude">
+      <small>Liên hệ</small>
+      <h2>Cần báo giá? Gọi hoặc nhắn VieGreen</h2>
+      <p>Nhận lịch 6h – 20h hằng ngày.</p>
+    </div>
+    <div class="kenh">
+      <a href="tel:0922225263"><small>Hotline</small><b>0922 225 263</b></a>
+      <a href="https://zalo.me/0922225263" target="_blank" rel="noopener"><small>Zalo</small><b>0922 225 263</b></a>
+      <a href="https://www.facebook.com/viegreenbn" target="_blank" rel="noopener"><small>Facebook</small><b>facebook.com/viegreenbn</b></a>
+      <a href="mailto:viegreenbn@gmail.com"><small>Email</small><b>viegreenbn@gmail.com</b></a>
+    </div>
+    <p class="khuvuc">Khu vực phục vụ: Lục Nam, Bắc Lũng và toàn tỉnh Bắc Ninh (gồm địa bàn Bắc Giang cũ).</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 VieGreen · Chăm sóc không gian, Tri ân cội nguồn</span>
+    <span>Hotline/Zalo 0922 225 263</span>
+  </div>
+</footer>
+
+<div class="noi">
+  <a class="a2" href="tel:0922225263">Gọi ngay</a>
+  <a class="a1" href="https://script.google.com/macros/s/AKfycbwJX0pLLl98KodPlkcP9AjDBnBucIvGQLF-Yu025OCQ97fuDa0fIpqHG0uxDpO1ADMUjA/exec?yc&amp;nguon=website" target="_blank" rel="noopener">Báo giá 30 giây</a>
+</div>
+
+</body>
+</html>

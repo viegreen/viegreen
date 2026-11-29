@@ -1,0 +1,6 @@
+# không bao giờ đưa khoá / token lên
+khoa*.txt
+*.key
+.clasprc.json
+.env
+.DS_Store
